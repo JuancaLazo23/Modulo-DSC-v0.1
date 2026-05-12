@@ -1,0 +1,25 @@
+Entrega minima de conectividad sedimentaria para QSWATPlus IGP
+
+Contenido:
+- QSWATPlus/connectivity: modulo existente copiado desde el repositorio main.
+- QSWATPlus/QSWATUtils.py: dependencia directa usada por event_dsc_dialog.py.
+- snippet_boton_qswatplus_igp.py: ejemplo minimo para registrar un boton y abrir el dialogo.
+
+Punto de entrada detectado:
+- QSWATPlusMain.py usa: from .connectivity.ui.event_dsc_dialog import EventDSCDialog
+- El dialogo se instancia como: EventDSCDialog(iface, iface.mainWindow(), self)
+
+Prueba esperada:
+- Adaptar snippet_boton_qswatplus_igp.py en initGui(), toolbar o punto de acciones del plugin IGP.
+- Al presionar "Probar conectividad sedimentaria", QGIS debe intentar importar EventDSCDialog y abrir la ventana "Conectividad Sedimentaria - DSC por Evento".
+
+Alcance:
+- Esta entrega es solo una prueba tecnica de importacion/invocacion.
+- No ejecuta DSC, FCI, MUSLE, eventos, calibracion, procesamiento raster ni runner cientifico.
+- base_cache.py esta incluido solo porque event_dsc_dialog.py lo importa; no debe ejecutarse para esta prueba minima.
+
+Advertencias:
+- El modulo depende de QGIS/PyQt y debe probarse dentro del entorno Python de QGIS.
+- Si se integra directamente dentro del plugin main, puede usarse el flujo relativo existente:
+  from .connectivity.ui.event_dsc_dialog import EventDSCDialog
+- Si se prueba desde esta carpeta aparte, agregar avance_minimo_connectivity_igp al sys.path como muestra el snippet.

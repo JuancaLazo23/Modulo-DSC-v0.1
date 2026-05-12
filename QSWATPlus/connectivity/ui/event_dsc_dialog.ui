@@ -1,0 +1,719 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EventDSCDialog</class>
+ <widget class="QDialog" name="EventDSCDialog">
+  <property name="windowTitle">
+   <string>Conectividad Sedimentaria — DSC por Evento</string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QTabWidget" name="tabs">
+     <widget class="QWidget" name="tabProjectBinding">
+      <attribute name="title">
+       <string>Vinculación del proyecto</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="projectBindingLayout">
+       <item>
+        <widget class="QLabel" name="bindingTitleLabel">
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+         <string>Vinculación del proyecto</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="bindingStatusLabel">
+         <property name="text">
+         <string>Estado: No vinculado</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="detectedPathsGroupBox">
+         <property name="title">
+         <string>Rutas detectadas</string>
+         </property>
+         <layout class="QFormLayout" name="detectedPathsLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="qgisProjectFileLabel">
+            <property name="text">
+             <string>Archivo de proyecto QGIS</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="qgisProjectFileLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="qswatProjectDirLabel">
+            <property name="text">
+             <string>Directorio del proyecto QSWAT+</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLineEdit" name="qswatProjectDirLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="scenariosDirLabel">
+            <property name="text">
+             <string>Directorio de escenarios</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QLineEdit" name="scenariosDirLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="0">
+           <widget class="QLabel" name="scenarioNameLabel">
+            <property name="text">
+             <string>Nombre del escenario</string>
+            </property>
+           </widget>
+          </item>
+          <item row="3" column="1">
+           <widget class="QLineEdit" name="scenarioNameLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="0">
+           <widget class="QLabel" name="txtInOutDirLabel">
+            <property name="text">
+             <string>Directorio TxtInOut</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QLineEdit" name="txtInOutDirLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="0">
+           <widget class="QLabel" name="tablesOutDirLabel">
+            <property name="text">
+             <string>Directorio TablesOut</string>
+            </property>
+           </widget>
+          </item>
+          <item row="5" column="1">
+           <widget class="QLineEdit" name="tablesOutDirLineEdit">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="bindingButtonsLayout">
+         <item>
+          <widget class="QPushButton" name="bindRefreshButton">
+           <property name="text">
+            <string>Vincular / Actualizar</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="openProjectFolderButton">
+           <property name="text">
+            <string>Abrir carpeta del proyecto</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="bindingButtonsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="layerInputsGroupBox">
+         <property name="title">
+         <string>Capas de entrada</string>
+         </property>
+         <layout class="QFormLayout" name="layerInputsLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="demLayerLabel">
+            <property name="text">
+             <string>DEM (raster)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QComboBox" name="demLayerCombo"/>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="outletLayerLabel">
+            <property name="text">
+             <string>Outlet (punto)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="outletLayerCombo"/>
+          </item>
+          <item row="2" column="0">
+           <widget class="QLabel" name="hruLayerLabel">
+            <property name="text">
+             <string>HRUs (polígono)</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="1">
+           <widget class="QComboBox" name="hruLayerCombo"/>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="validationStatusLabel">
+         <property name="text">
+         <string>Validación: No ejecutada</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="validationButtonsLayout">
+         <item>
+          <widget class="QPushButton" name="validateProjectButton">
+           <property name="text">
+            <string>Validar proyecto</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="saveConfigButton">
+           <property name="enabled">
+            <bool>false</bool>
+           </property>
+           <property name="text">
+            <string>Guardar configuración</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="validationButtonsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="baseCacheGroupBox">
+         <property name="title">
+         <string>Caché base</string>
+         </property>
+         <layout class="QVBoxLayout" name="baseCacheLayout">
+          <item>
+           <widget class="QLabel" name="cacheStatusLabel">
+            <property name="text">
+            <string>Caché base: No construida</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QFormLayout" name="baseCacheFormLayout">
+            <item row="0" column="0">
+             <widget class="QLabel" name="streamThresholdLabel">
+              <property name="text">
+               <string>Umbral de streams (celdas)</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QSpinBox" name="streamThresholdSpin">
+              <property name="minimum">
+               <number>1</number>
+              </property>
+              <property name="maximum">
+               <number>100000000</number>
+              </property>
+              <property name="value">
+               <number>1000</number>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="baseCacheProgressBar">
+            <property name="value">
+             <number>0</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="baseCacheButtonsLayout">
+            <item>
+             <widget class="QPushButton" name="buildBaseCacheButton">
+              <property name="text">
+               <string>Construir caché base</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="loadBaseCacheButton">
+              <property name="text">
+               <string>Cargar capas del caché</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="clearBaseCacheButton">
+              <property name="text">
+               <string>Limpiar caché</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="baseCacheButtonsSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabEvents">
+      <attribute name="title">
+       <string>Eventos</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="eventsLayout">
+       <item>
+        <widget class="QGroupBox" name="eventsRegistryGroupBox">
+         <property name="title">
+          <string>Registro de eventos</string>
+         </property>
+         <layout class="QVBoxLayout" name="eventsRegistryLayout">
+          <item>
+           <layout class="QFormLayout" name="eventsPathsLayout">
+            <item row="0" column="0">
+             <widget class="QLabel" name="eventsDirLabel">
+              <property name="text">
+               <string>Directorio Events</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLineEdit" name="eventsDirLineEdit">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="0">
+             <widget class="QLabel" name="eventsCsvLabel">
+              <property name="text">
+               <string>events.csv</string>
+              </property>
+             </widget>
+            </item>
+            <item row="1" column="1">
+             <widget class="QLineEdit" name="eventsCsvLineEdit">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="eventsButtonsLayout">
+            <item>
+             <widget class="QPushButton" name="openEventsFolderButton">
+              <property name="text">
+               <string>Abrir carpeta Events</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="loadEventsCsvButton">
+              <property name="text">
+               <string>Cargar events.csv</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="validateEventsButton">
+              <property name="text">
+               <string>Validar eventos</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="eventsButtonsSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="eventsStatusLabel">
+            <property name="text">
+             <string>Eventos: no cargados</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="eventsTable">
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="sortingEnabled">
+             <bool>true</bool>
+            </property>
+            <column>
+             <property name="text">
+              <string>event_id</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>t0</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>t1</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>dur_h</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>R_ok</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>RI_ok</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>crs_ok</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>grid_ok</string>
+             </property>
+            </column>
+            <column>
+             <property name="text">
+              <string>warn</string>
+             </property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="observationsGroupBox">
+         <property name="title">
+          <string>Observaciones</string>
+         </property>
+         <layout class="QVBoxLayout" name="observationsLayout">
+          <item>
+           <layout class="QFormLayout" name="observationsPathsLayout">
+            <item row="0" column="0">
+             <widget class="QLabel" name="obsCsvLabel">
+              <property name="text">
+               <string>Q/SSC (CSV)</string>
+              </property>
+             </widget>
+            </item>
+            <item row="0" column="1">
+             <widget class="QLineEdit" name="obsCsvLineEdit">
+              <property name="readOnly">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="observationsButtonsLayout">
+            <item>
+             <widget class="QPushButton" name="openObservationsFolderButton">
+              <property name="text">
+               <string>Abrir carpeta Observations</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="loadObsCsvButton">
+              <property name="text">
+               <string>Cargar Q/SSC (CSV)</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="computeSyobsButton">
+              <property name="text">
+               <string>Calcular SY observado</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="observationsButtonsSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QLabel" name="obsStatusLabel">
+            <property name="text">
+             <string>Observaciones: no cargadas</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="eventSummaryGroupBox">
+         <property name="title">
+          <string>Resumen del evento seleccionado</string>
+         </property>
+         <layout class="QVBoxLayout" name="eventSummaryLayout">
+          <item>
+           <widget class="QLabel" name="selectedEventLabel">
+            <property name="text">
+             <string>Evento seleccionado: —</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="summaryButtonsLayout">
+            <item>
+             <widget class="QPushButton" name="computeEventSummaryButton">
+              <property name="text">
+               <string>Calcular resumen del evento</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="summaryButtonsSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QTextBrowser" name="summaryTextBrowser">
+            <property name="readOnly">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <spacer name="eventsBottomSpacer">
+         <property name="orientation">
+          <enum>Qt::Vertical</enum>
+         </property>
+         <property name="sizeHint" stdset="0">
+          <size>
+           <width>20</width>
+           <height>40</height>
+          </size>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabRunOptions">
+      <attribute name="title">
+       <string>Opciones de ejecución</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="runOptionsLayout">
+       <item>
+        <widget class="QLabel" name="runOptionsLabel">
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+         <string>TODO: Fase 2+</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabCalibration">
+      <attribute name="title">
+       <string>Calibración</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="calibrationLayout">
+       <item>
+        <widget class="QLabel" name="calibrationLabel">
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+         <string>TODO: Fase 2+</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="tabOutputs">
+      <attribute name="title">
+       <string>Salidas</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="outputsLayout">
+       <item>
+        <widget class="QLabel" name="outputsLabel">
+         <property name="font">
+          <font>
+           <pointsize>12</pointsize>
+           <bold>true</bold>
+          </font>
+         </property>
+         <property name="text">
+         <string>TODO: Fase 2+</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignCenter</set>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <spacer name="buttonSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="helpButton">
+       <property name="text">
+       <string>Ayuda</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="closeButton">
+       <property name="text">
+       <string>Cerrar</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
